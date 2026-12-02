@@ -1,19 +1,16 @@
-import type { InputHTMLAttributes, ReactNode } from 'react'
+import type { InputHTMLAttributes } from 'react'
 
 type FieldProps = {
   label: string
-  children?: ReactNode
+  hint?: string
 } & InputHTMLAttributes<HTMLInputElement>
 
-export default function Field({
-  label,
-  children,
-  ...inputProps
-}: FieldProps) {
+export default function Field({ label, hint, ...inputProps }: FieldProps) {
   return (
     <label className="field">
       <span>{label}</span>
-      {children ?? <input {...inputProps} />}
+      <input {...inputProps} />
+      {hint && <small>{hint}</small>}
     </label>
   )
 }

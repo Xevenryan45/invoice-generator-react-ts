@@ -1,49 +1,35 @@
 import type { InvoiceData } from '../../types/invoice'
 import { formatMoney } from '../../utils/currency'
 
-type Props = {
-  invoice: InvoiceData
-  total: number
-}
+type Props = { invoice: InvoiceData; total: number }
 
 export default function InvoiceFooter({ invoice, total }: Props) {
   return (
     <>
-      <section className="invoice-notes-total">
+      <section className="invoice-bottom-grid">
         <div className="invoice-notes">
-          <p>{invoice.paymentNote}</p>
-          <p>{invoice.secondNote}</p>
+          <h3>NOTES</h3>
+          {invoice.paymentNote && <p>{invoice.paymentNote}</p>}
+          {invoice.secondNote && <p>{invoice.secondNote}</p>}
         </div>
-
-        <div className="invoice-total">
-          <div className="total-rule" />
-          <p>
-            <span>TOTAL:</span>
-            <strong>{formatMoney(total, invoice.currencySymbol)}</strong>
-          </p>
-          <div className="total-rule" />
+        <div className="invoice-total-card">
+          <span>TOTAL DUE</span>
+          <strong>{formatMoney(total, invoice.currencySymbol)}</strong>
         </div>
       </section>
-
-      <section className="signature-section">
+      <section className="invoice-signoff">
         <div className="signature-block">
           <div className="signature-line" />
-          <span>{invoice.administratorName}</span>
+          <span>{invoice.administratorName || 'Authorized signature'}</span>
         </div>
-
-        <strong className="thank-you">THANK YOU!</strong>
+        <strong>THANK YOU!</strong>
       </section>
-
       <footer className="invoice-footer">
-        <div className="footer-rule" />
-
-        <div className="footer-top">
-          <span>Contact: {invoice.contact}</span>
-          <span>Site: {invoice.website}</span>
-        </div>
-
-        <div className="footer-email">
-          <span>Email: {invoice.email}</span>
+        <div className="invoice-footer-line" />
+        <div className="invoice-footer-row">
+          {invoice.contact && <span>{invoice.contact}</span>}
+          {invoice.website && <span>{invoice.website}</span>}
+          {invoice.email && <span>{invoice.email}</span>}
         </div>
       </footer>
     </>

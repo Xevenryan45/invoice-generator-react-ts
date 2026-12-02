@@ -1,6 +1,6 @@
 import type { InvoiceItem } from '../../types/invoice'
 
-type Props = {
+ type Props = {
   item: InvoiceItem
   onChange: (
     id: string,
@@ -15,40 +15,28 @@ export default function ItemEditor({ item, onChange, onRemove }: Props) {
     <div className="item-editor">
       <input
         aria-label="Item description"
-        placeholder="Item description"
+        placeholder="e.g. Oud perfume 100ml"
         value={item.description}
-        onChange={(event) =>
-          onChange(item.id, 'description', event.target.value)
-        }
+        onChange={(event) => onChange(item.id, 'description', event.target.value)}
       />
-
       <input
         aria-label="Quantity"
         type="number"
         min="1"
+        inputMode="numeric"
         value={item.quantity}
-        onChange={(event) =>
-          onChange(item.id, 'quantity', Number(event.target.value))
-        }
+        onChange={(event) => onChange(item.id, 'quantity', Math.max(0, Number(event.target.value)))}
       />
-
       <input
-        aria-label="Price"
+        aria-label="Unit price"
         type="number"
         min="0"
         step="0.01"
+        inputMode="decimal"
         value={item.price}
-        onChange={(event) =>
-          onChange(item.id, 'price', Number(event.target.value))
-        }
+        onChange={(event) => onChange(item.id, 'price', Math.max(0, Number(event.target.value)))}
       />
-
-      <button
-        type="button"
-        className="icon-button danger"
-        onClick={() => onRemove(item.id)}
-        title="Remove item"
-      >
+      <button type="button" className="icon-button danger" onClick={() => onRemove(item.id)} aria-label="Remove item">
         ×
       </button>
     </div>
